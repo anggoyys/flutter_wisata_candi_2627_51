@@ -47,16 +47,15 @@ class ItemCard extends StatelessWidget {
               ),
             ),
             Padding(
-              //TODO: 4. Buat Text  sebagai anak dari Column
+            //TOdo: 5. Buat  Text sebagai anak dari Column
               padding: const EdgeInsets.only(left: 16, bottom: 8),
               child: Text(
-                candi.type,
+                candi.location,
                 style: const TextStyle(fontSize: 12),
               ),
-            )
-          //TOdo: 5. Buat  Text sebagai anak dari Column
+            ),
           ],
-      )
+      ),
       ),
     );
   }

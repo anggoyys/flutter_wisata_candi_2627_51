@@ -29,7 +29,7 @@ class _SearchScreenState extends State<SearchScreen> {
             child: Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(5),
-                color: Colors.deepPurple[50]
+                color: Colors.deepPurple[10]
               ),
               child: TextField(
                 autofocus: false,
