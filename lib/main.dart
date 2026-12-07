@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_wisata_candi_2627_51/provider/auth_provider.dart';
 import 'package:flutter_wisata_candi_2627_51/provider/favorit_provider.dart';
-import 'package:flutter_wisata_candi_2627_51/screens/home_screen.dart';
 import 'package:flutter_wisata_candi_2627_51/screens/main_screen.dart';
 import 'package:provider/provider.dart';
 
