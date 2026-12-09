@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_wisata_candi_2627_51/provider/auth_provider.dart';
 
 class SigninScreen extends StatefulWidget {
@@ -24,17 +24,30 @@ class _SigninScreenState extends State<SigninScreen> {
     super.dispose();
   }
 
-  void _submitSignin() {
+  Future<void> _submitSignin() async {
     if (!_formKey.currentState!.validate()) return;
 
-    final authProvider = context.read<AuthProvider>();
+    final prefs = await SharedPreferences.getInstance();
+    final savedFullname = prefs.getString('fullname') ?? '';
+    final savedUsername = prefs.getString('username') ?? '';
+    final savedPassword = prefs.getString('password') ?? '';
+
+    if (!mounted) return;
+
     final username = _usernameController.text.trim();
     final password = _passwordController.text;
 
-    if (authProvider.signIn(username, password)) {
+    if (savedUsername == username && savedPassword == password) {
+      final authProvider = context.read<AuthProvider>();
+      authProvider.signIn(savedFullname, savedUsername, savedPassword);
+      await prefs.setBool('isSignedIn', true);
+
+      if (!mounted) return;
+
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(const SnackBar(content: Text('Berhasil masuk')));
+      if (!mounted) return;
       Navigator.pop(context);
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -99,19 +112,23 @@ class _SigninScreenState extends State<SigninScreen> {
                   },
                 ),
                 const SizedBox(height: 20),
-                ElevatedButton(
+                ElevatedButton.icon(
                   onPressed: _submitSignin,
-                  child: const Text('Masuk'),
+                  icon: const Icon(Icons.login),
+                  label: const Text('Masuk'),
+                  style: ElevatedButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    backgroundColor: Colors.deepPurple,
+                    minimumSize: const Size(double.infinity, 48),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
                 ),
                 const SizedBox(height: 12),
                 TextButton(
                   onPressed: () {
-                    Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const SignupScreen(),
-                      ),
-                    );
+                    Navigator.pushReplacementNamed(context, '/signup');
                   },
                   child: const Text('Belum punya akun? Daftar di sini'),
                 ),

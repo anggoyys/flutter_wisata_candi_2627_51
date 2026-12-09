@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_wisata_candi_2627_51/provider/auth_provider.dart';
-import 'package:flutter_wisata_candi_2627_51/screens/signin_screen.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -73,7 +73,7 @@ class _SignupScreenState extends State<SignupScreen> {
     return null;
   }
 
-  void _submitSignup() {
+  Future<void> _submitSignup() async {
     if (!_formKey.currentState!.validate()) return;
 
     final name = _nameController.text.trim();
@@ -93,17 +93,18 @@ class _SignupScreenState extends State<SignupScreen> {
       return;
     }
 
-    // ignore: avoid_print
-    print('Pendaftaran berhasil: nama="$name", username="$username"');
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('fullname', name);
+    await prefs.setString('username', username);
+    await prefs.setString('password', password);
+
+    if (!mounted) return;
 
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Pendaftaran berhasil, silakan masuk')),
     );
 
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (context) => const SigninScreen()),
-    );
+    Navigator.pushReplacementNamed(context, '/signin');
   }
 
   @override

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_wisata_candi_2627_51/screens/favorit_screen.dart';
 import 'package:flutter_wisata_candi_2627_51/screens/home_screen.dart';
-import 'package:flutter_wisata_candi_2627_51/screens/profile.screen.dart';
+import 'package:flutter_wisata_candi_2627_51/screens/profile_screen.dart';
 import 'package:flutter_wisata_candi_2627_51/screens/search_screen.dart';
 
 class MainScreen extends StatefulWidget {

@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
 import 'package:flutter_wisata_candi_2627_51/provider/auth_provider.dart';
 import 'package:flutter_wisata_candi_2627_51/provider/favorit_provider.dart';
-import 'package:flutter_wisata_candi_2627_51/screens/signin_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -147,22 +146,43 @@ class _ProfileScreenState extends State<ProfileScreen> {
               const SizedBox(height: 4),
               Divider(color: Colors.deepPurple[100]),
               const SizedBox(height: 20),
-              authProvider.isSignedIn
-                  ? TextButton(
-                    onPressed: authProvider.signOut,
-                    child: const Text('Sign Out'),
-                  )
-                  : TextButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const SigninScreen(),
+              SizedBox(
+                width: double.infinity,
+                child:
+                    authProvider.isSignedIn
+                        ? ElevatedButton.icon(
+                          onPressed: () async {
+                            final prefs = await SharedPreferences.getInstance();
+                            await prefs.remove('isSignedIn');
+                            authProvider.signOut();
+                          },
+                          icon: const Icon(Icons.logout),
+                          label: const Text('Sign Out'),
+                          style: ElevatedButton.styleFrom(
+                            foregroundColor: Colors.white,
+                            backgroundColor: Colors.red,
+                            minimumSize: const Size(double.infinity, 48),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                          ),
+                        )
+                        : ElevatedButton.icon(
+                          onPressed: () {
+                            Navigator.pushNamed(context, '/signin');
+                          },
+                          icon: const Icon(Icons.login),
+                          label: const Text('Sign In'),
+                          style: ElevatedButton.styleFrom(
+                            foregroundColor: Colors.white,
+                            backgroundColor: Colors.deepPurple,
+                            minimumSize: const Size(double.infinity, 48),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                          ),
                         ),
-                      );
-                    },
-                    child: const Text('Sign In'),
-                  ),
+              ),
             ],
           ),
         ],
